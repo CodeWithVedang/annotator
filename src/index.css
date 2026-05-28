@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#141414] text-[#e0e0e0] font-sans antialiased select-none;
+    background-color: #141414;
+    color: #e0e0e0;
+  }
+
+  /* Custom minimal scrollbar styling for Adobe Premiere feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3e3e3e;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+  }
+}
+
+/* Remove default focus ring styling for webkit elements if necessary and replace with subtle styling */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+}

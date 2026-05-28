@@ -1,0 +1,197 @@
+import React, { useState } from 'react';
+import { ThumbsUp, Trash2, SkipBack, SkipForward, ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
+
+export default function AnnotationSidebar({
+  keyframes,
+  currentTime,
+  onKeyframeClick,
+  onGoodClick,
+  onBadClick,
+  onPrevVideo,
+  onNextVideo,
+  onBackward,
+  onForward,
+}) {
+  const [comment, setComment] = useState('');
+  const [commentsLog, setCommentsLog] = useState([]);
+  const [egoBehaviour, setEgoBehaviour] = useState('');
+  const [hint, setHint] = useState('');
+
+  const handleCommentSubmit = (e) => {
+    e.preventDefault();
+    if (!comment.trim()) return;
+    setCommentsLog([...commentsLog, { time: currentTime, text: comment }]);
+    setComment('');
+  };
+
+  // Helper to format timestamp
+  const formatTime = (time) => {
+    const mins = Math.floor(time / 60);
+    const secs = Math.floor(time % 60);
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <aside className="w-[340px] border-l border-[#2d2d2d] bg-[#1a1a1a] flex flex-col h-full overflow-y-auto select-none text-xs">
+      
+      {/* SECTION 1: KEYFRAME LIST */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
+          Keyframes
+        </h3>
+        <div className="space-y-1 max-h-[140px] overflow-y-auto pr-1">
+          {keyframes.length === 0 ? (
+            <p className="text-zinc-650 italic text-[11px] py-2">No keyframes generated.</p>
+          ) : (
+            keyframes.map((kf) => (
+              <div
+                key={kf.id}
+                onClick={() => onKeyframeClick(kf.time)}
+                className="flex items-center justify-between p-1.5 bg-[#222222] border border-[#2d2d2d] hover:bg-[#2b2b2b] hover:border-zinc-700 cursor-pointer rounded-sm"
+              >
+                <span className="font-mono text-zinc-300">
+                  Keyframe (#{kf.id})
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[9px] text-zinc-500 font-mono">
+                    {formatTime(kf.time)}
+                  </span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-sm text-[9px] font-medium ${
+                      kf.status === 'Accepted'
+                        ? 'bg-emerald-950/60 text-emerald-450 border border-emerald-800'
+                        : 'bg-rose-955/60 text-rose-450 border border-rose-800'
+                    }`}
+                  >
+                    {kf.status}
+                  </span>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* SECTION 2: ACTION BUTTONS */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
+          Action Buttons
+        </h3>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={onGoodClick}
+            className="flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-650 text-white font-medium py-2 rounded-sm border border-emerald-600 transition-none cursor-pointer"
+          >
+            <ThumbsUp size={14} />
+            <span>Good</span>
+          </button>
+          <button
+            onClick={onBadClick}
+            className="flex items-center justify-center gap-2 bg-rose-700 hover:bg-rose-650 text-white font-medium py-2 rounded-sm border border-rose-600 transition-none cursor-pointer"
+          >
+            <Trash2 size={14} />
+            <span>Bad</span>
+          </button>
+        </div>
+      </div>
+
+      {/* SECTION 3: VIDEO NAVIGATION */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
+          Video Navigation
+        </h3>
+        <div className="grid grid-cols-4 gap-1">
+          <button
+            onClick={onPrevVideo}
+            className="flex items-center justify-center bg-[#252525] border border-[#333] hover:bg-zinc-800 text-zinc-300 py-1.5 rounded-sm transition-none cursor-pointer text-[10px]"
+            title="Previous Video"
+          >
+            <SkipBack size={12} />
+          </button>
+          <button
+            onClick={onBackward}
+            className="flex items-center justify-center bg-[#252525] border border-[#333] hover:bg-zinc-800 text-zinc-300 py-1.5 rounded-sm transition-none cursor-pointer text-[10px]"
+            title="Backward 5s"
+          >
+            <ChevronLeft size={12} />
+          </button>
+          <button
+            onClick={onForward}
+            className="flex items-center justify-center bg-[#252525] border border-[#333] hover:bg-zinc-800 text-zinc-300 py-1.5 rounded-sm transition-none cursor-pointer text-[10px]"
+            title="Forward 5s"
+          >
+            <ChevronRight size={12} />
+          </button>
+          <button
+            onClick={onNextVideo}
+            className="flex items-center justify-center bg-[#252525] border border-[#333] hover:bg-zinc-800 text-zinc-300 py-1.5 rounded-sm transition-none cursor-pointer text-[10px]"
+            title="Next Video"
+          >
+            <SkipForward size={12} />
+          </button>
+        </div>
+      </div>
+
+      {/* SECTION 4: COMMENT SECTION */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
+          Comment Section
+        </h3>
+        <form onSubmit={handleCommentSubmit} className="space-y-2">
+          <textarea
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            placeholder="Add comments about current frame..."
+            className="w-full bg-[#252525] border border-[#333] text-zinc-300 p-2 rounded-sm h-14 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
+          />
+          <button
+            type="submit"
+            className="w-full bg-zinc-700 hover:bg-zinc-650 text-white font-medium py-1.5 rounded-sm border border-zinc-600 transition-none cursor-pointer flex items-center justify-center gap-1.5"
+          >
+            <MessageSquare size={12} />
+            <span>Comment</span>
+          </button>
+        </form>
+
+        {/* Small log of comments added in this session */}
+        {commentsLog.length > 0 && (
+          <div className="mt-2 space-y-1 max-h-[80px] overflow-y-auto pr-1">
+            {commentsLog.map((c, i) => (
+              <div key={i} className="text-[10px] text-zinc-400 bg-[#1e1e1e] p-1 border border-[#252525] rounded-sm">
+                <span className="font-mono text-zinc-550 mr-1">[{formatTime(c.time)}]</span>
+                {c.text}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* SECTION 5: EFFECT ON EGO BEHAVIOUR */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-1">
+          Effect on Ego Behaviour
+        </h3>
+        <textarea
+          value={egoBehaviour}
+          onChange={(e) => setEgoBehaviour(e.target.value)}
+          placeholder="Critical component stopped lead vehicle and red traffic light"
+          className="w-full bg-[#252525] border border-[#333] text-zinc-300 p-2 rounded-sm h-16 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
+        />
+      </div>
+
+      {/* SECTION 6: HINT BOX */}
+      <div className="p-3">
+        <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-1">
+          Hint
+        </h3>
+        <textarea
+          value={hint}
+          onChange={(e) => setHint(e.target.value)}
+          placeholder="Type labeling instructions, context, or cues here..."
+          className="w-full bg-[#252525] border border-[#333] text-zinc-300 p-2 rounded-sm h-16 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
+        />
+      </div>
+
+    </aside>
+  );
+}
