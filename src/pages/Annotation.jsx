@@ -154,6 +154,7 @@ export default function Annotation({ user }) {
 
         {/* RIGHT SECTION (Small sidebar) */}
         <AnnotationSidebar
+          videoUrl={videoUrl}
           keyframes={keyframes}
           currentTime={currentTime}
           onKeyframeClick={handleKeyframeClick}

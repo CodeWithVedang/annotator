@@ -1,0 +1,7 @@
+[
+  "Critical component is the intersection intention is to turn left decision is to turn left",
+  "Critical component is the intersection intention is to turn right decision is to turn right",
+  "Critical component is red traffic light at the intersection intention is to stop decision is to stop for static traffic constraints",
+  "Critical component is green traffic light at the intersection decision is to maintain speed through intersection because light is green and intersection is clear",
+  "Critical component is stop sign decision is to stop"
+]

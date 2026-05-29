@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ThumbsUp, Trash2, SkipBack, SkipForward, ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
+import egoBehaviourData from '../data/egoBehaviour.json';
 
 export default function AnnotationSidebar({
   keyframes,
@@ -11,11 +12,24 @@ export default function AnnotationSidebar({
   onNextVideo,
   onBackward,
   onForward,
+  videoUrl,
 }) {
   const [comment, setComment] = useState('');
   const [commentsLog, setCommentsLog] = useState([]);
-  const [egoBehaviour, setEgoBehaviour] = useState('');
+  // Initialize with a random entry immediately on mount
+  const [egoBehaviour, setEgoBehaviour] = useState(() => {
+    const randomIndex = Math.floor(Math.random() * egoBehaviourData.length);
+    return egoBehaviourData[randomIndex];
+  });
   const [hint, setHint] = useState('');
+
+  // Re-randomize "EFFECT ON EGO BEHAVIOUR" every time the video changes
+  useEffect(() => {
+    if (egoBehaviourData.length > 0) {
+      const randomIndex = Math.floor(Math.random() * egoBehaviourData.length);
+      setEgoBehaviour(egoBehaviourData[randomIndex]);
+    }
+  }, [videoUrl]);
 
   const handleCommentSubmit = (e) => {
     e.preventDefault();
@@ -173,9 +187,9 @@ export default function AnnotationSidebar({
         </h3>
         <textarea
           value={egoBehaviour}
-          onChange={(e) => setEgoBehaviour(e.target.value)}
-          placeholder="Critical component stopped lead vehicle and red traffic light"
-          className="w-full bg-[#252525] border border-[#333] text-zinc-300 p-2 rounded-sm h-16 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
+          readOnly
+          placeholder="No behaviour loaded"
+          className="w-full bg-[#202020] border border-[#2d2d2d] text-zinc-400 p-2 rounded-sm h-16 resize-none placeholder-zinc-650 text-[11px] font-sans cursor-not-allowed select-text focus:outline-none"
         />
       </div>
 
