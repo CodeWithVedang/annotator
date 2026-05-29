@@ -22,6 +22,7 @@ export default function AnnotationSidebar({
     return egoBehaviourData[randomIndex];
   });
   const [hint, setHint] = useState('');
+  const [showCompletePopup, setShowCompletePopup] = useState(false);
 
   // Re-randomize "EFFECT ON EGO BEHAVIOUR" every time the video changes
   useEffect(() => {
@@ -30,6 +31,15 @@ export default function AnnotationSidebar({
       setEgoBehaviour(egoBehaviourData[randomIndex]);
     }
   }, [videoUrl]);
+
+  // Complete: show success popup then auto-advance to next video
+  const handleComplete = () => {
+    setShowCompletePopup(true);
+    setTimeout(() => {
+      setShowCompletePopup(false);
+      onNextVideo();
+    }, 1800);
+  };
 
   const handleCommentSubmit = (e) => {
     e.preventDefault();
@@ -47,7 +57,35 @@ export default function AnnotationSidebar({
 
   return (
     <aside className="w-[340px] border-l border-[#2d2d2d] bg-[#1a1a1a] flex flex-col h-full overflow-y-auto select-none text-xs">
-      
+
+      {/* COMPLETE BUTTON */}
+      <div className="p-3 border-b border-[#2d2d2d]">
+        <button
+          onClick={handleComplete}
+          className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold py-2.5 rounded-sm border border-emerald-500 transition-colors cursor-pointer text-[12px] tracking-wide uppercase"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Complete &amp; Next Video
+        </button>
+      </div>
+
+      {/* SUCCESS POPUP OVERLAY */}
+      {showCompletePopup && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="bg-[#1e1e1e] border border-emerald-700 rounded-sm px-8 py-6 flex flex-col items-center gap-3 shadow-2xl">
+            <div className="w-12 h-12 rounded-full bg-emerald-900/60 border border-emerald-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <p className="text-emerald-400 text-[13px] font-semibold uppercase tracking-wider">Annotation Submitted</p>
+            <p className="text-zinc-500 text-[11px]">Loading next video…</p>
+          </div>
+        </div>
+      )}
+
       {/* SECTION 1: KEYFRAME LIST */}
       <div className="p-3 border-b border-[#2d2d2d]">
         <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
