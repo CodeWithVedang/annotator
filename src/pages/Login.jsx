@@ -4,6 +4,7 @@ export default function Login({ onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [remember, setRemember] = useState(true);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -12,20 +13,25 @@ export default function Login({ onLogin }) {
       return;
     }
     setError('');
-    onLogin({ email });
+
+    // Create a simple token encoding email:password (base64)
+    const token = btoa(`${email}:${password}`);
+
+    // pass remember so parent can persist correctly
+    onLogin({ email }, token, remember);
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#141414] text-[#e0e0e0] font-sans">
-      <div className="w-[360px] bg-[#1e1e1e] border border-[#2d2d2d] p-6 rounded shadow-none">
+    <div className="min-h-screen flex items-center justify-center login-bg px-6">
+      <div className="glass-card w-full max-w-md">
         <div className="text-center mb-6">
-          <h1 className="text-xl font-semibold tracking-wider text-white">IntelliLabel</h1>
-          <p className="text-xs text-zinc-500 mt-1 font-mono">Autonomous Driving Annotation</p>
+          <h1 className="text-2xl font-extrabold tracking-wide text-white">IntelliLabel</h1>
+          <p className="text-sm text-zinc-200/70 mt-1 font-medium">Autonomous Driving Annotation</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1 font-medium">
+            <label className="block text-xs uppercase tracking-wider text-zinc-300 mb-2 font-semibold">
               Email Address
             </label>
             <input
@@ -35,37 +41,55 @@ export default function Login({ onLogin }) {
                 setEmail(e.target.value);
                 if (error) setError('');
               }}
-              className="w-full bg-[#252525] border border-[#333] text-sm text-[#e0e0e0] px-3 py-2 rounded-sm focus:border-zinc-500 focus:ring-0 transition-none"
+              className="glass-input w-full text-sm px-4 py-3"
               placeholder="user@nvdia.com"
               required
             />
             {error && (
-              <span className="block text-xs text-rose-500 mt-1 font-medium">
+              <span className="block text-xs text-rose-400 mt-2 font-medium">
                 {error}
               </span>
             )}
           </div>
 
           <div>
-            <label className="block text-[11px] uppercase tracking-wider text-zinc-400 mb-1 font-medium">
+            <label className="block text-xs uppercase tracking-wider text-zinc-300 mb-2 font-semibold">
               Password
             </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#252525] border border-[#333] text-sm text-[#e0e0e0] px-3 py-2 rounded-sm focus:border-zinc-500 focus:ring-0 transition-none"
+              className="glass-input w-full text-sm px-4 py-3"
               placeholder="••••••••"
               required
             />
           </div>
 
+          <div className="flex items-center justify-between text-xs">
+            <label className="flex items-center gap-2 text-zinc-300">
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="accent-blue-400" />
+              Remember me
+            </label>
+            <button type="button" className="text-blue-200/80 hover:underline text-xs">Forgot?</button>
+          </div>
+
           <button
             type="submit"
-            className="w-full bg-zinc-700 hover:bg-zinc-650 text-white py-2 rounded-sm text-sm font-medium border border-zinc-600 transition-none cursor-pointer"
+            className="primary-btn w-full text-sm font-semibold py-3"
           >
-            Login
+            Sign in
           </button>
+
+          <div className="text-center text-xs text-zinc-300/70">
+            or continue with
+          </div>
+
+          <div className="flex gap-3 justify-center">
+            <button type="button" className="social-btn">G</button>
+            <button type="button" className="social-btn">in</button>
+            <button type="button" className="social-btn">f</button>
+          </div>
         </form>
       </div>
     </div>

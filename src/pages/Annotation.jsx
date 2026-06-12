@@ -7,7 +7,7 @@ import AnnotationSidebar from '../components/AnnotationSidebar';
 const videoModules = import.meta.glob('/public/videos/*.{mp4,webm,ogg}');
 const VIDEO_FILES = Object.keys(videoModules).map((path) => path.replace('/public', ''));
 
-export default function Annotation({ user }) {
+export default function Annotation({ user, onLogout }) {
   const [videoUrl, setVideoUrl] = useState('');
   const [keyframes, setKeyframes] = useState([]);
   const [currentTime, setCurrentTime] = useState(0);
@@ -129,14 +129,14 @@ export default function Annotation({ user }) {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#141414] text-[#e0e0e0] overflow-hidden">
+    <div className="flex flex-col h-screen overflow-hidden">
       {/* Top Header */}
-      <Header user={user} />
+      <Header user={user} onLogout={onLogout} />
 
       {/* Main split layout */}
       <div className="flex flex-1 overflow-hidden">
         {/* LEFT SECTION (Large Video player and timeline) */}
-        <main className="flex-1 p-3 bg-[#111111] flex flex-col justify-center overflow-y-auto">
+        <main className="flex-1 p-3 flex flex-col justify-center overflow-y-auto">
           <div className="max-w-[1000px] w-full mx-auto my-auto">
             <VideoPlayer
               videoUrl={videoUrl}
@@ -170,7 +170,7 @@ export default function Annotation({ user }) {
       {/* Center popup modal if videos directory is empty */}
       {showPopup && (
         <div className="fixed inset-0 bg-black/85 flex items-center justify-center z-50 p-4 animate-none">
-          <div className="bg-[#1e1e1e] border border-[#2d2d2d] p-6 max-w-sm w-full rounded-sm text-center">
+          <div className="panel-bg section-divider p-6 max-w-sm w-full rounded-sm text-center">
             <h2 className="text-sm font-semibold text-rose-500 uppercase tracking-wider mb-2">Videos Folder Empty</h2>
             <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
               No video files were found in the <strong>public/videos/</strong> folder.
@@ -178,7 +178,7 @@ export default function Annotation({ user }) {
             </p>
             <button
               onClick={() => setShowPopup(false)}
-              className="px-4 py-1.5 bg-[#2b2b2b] hover:bg-zinc-700 text-zinc-300 border border-[#3c3c3c] text-xs rounded-sm transition-none cursor-pointer"
+              className="px-4 py-1.5 bg-[rgba(255,255,255,0.02)] hover:opacity-95 text-zinc-300 border border-[rgba(255,255,255,0.02)] text-xs rounded-sm transition-none cursor-pointer"
             >
               Dismiss
             </button>

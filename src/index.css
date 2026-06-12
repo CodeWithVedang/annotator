@@ -2,11 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Primary blue palette based on provided shades */
+  --brand-900: #0b2b5a; /* deep */
+  --brand-800: #0d3b73;
+  --brand-600: #0369a1; /* accent */
+  --brand-500: #1e90ff; /* primary */
+  --brand-400: #6fb8ff;
+  --bg-elev: rgba(255,255,255,0.04);
+  --text-default: #eaf4ff;
+  --muted: rgba(234,244,255,0.65);
+}
+
 @layer base {
   body {
-    @apply bg-[#141414] text-[#e0e0e0] font-sans antialiased select-none;
-    background-color: #141414;
-    color: #e0e0e0;
+    @apply font-sans antialiased select-none;
+    background: linear-gradient(180deg,var(--brand-800),var(--brand-900));
+    color: var(--text-default);
   }
 
   /* Custom minimal scrollbar styling for Adobe Premiere feel */
@@ -33,3 +45,82 @@
 input:focus, textarea:focus, select:focus {
   outline: none;
 }
+
+/* Login background + glass styles */
+.login-bg {
+  background: radial-gradient(1200px 600px at 10% 10%, #0b63b8 0%, rgba(11,99,184,0.6) 12%, rgba(10,76,160,0.45) 25%),
+              radial-gradient(800px 400px at 90% 90%, #6fb8ff 0%, rgba(107,170,255,0.12) 20%, transparent 40%),
+              linear-gradient(180deg, #0d3b73 0%, #0b2b5a 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(3,10,30,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  color: #eef7ff;
+}
+
+.glass-input {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #eaf4ff;
+  border-radius: 10px;
+  transition: box-shadow 150ms ease, transform 150ms ease, border-color 150ms ease;
+}
+
+.glass-input::placeholder { color: rgba(234,244,255,0.45); }
+
+.glass-input:focus {
+  box-shadow: 0 6px 18px rgba(3,10,30,0.45);
+  border-color: rgba(100,180,255,0.85);
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: linear-gradient(90deg,#0ea5e9,#0369a1);
+  border-radius: 10px;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(3,10,30,0.45); }
+
+.social-btn {
+  width: 44px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  color: #e6f2ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.social-btn:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+
+/* App header styles using theme variables */
+.app-header {
+  background: linear-gradient(90deg, rgba(10,32,64,0.6), rgba(6,24,48,0.6));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: var(--text-default);
+}
+
+.app-header h1 { color: var(--text-default); }
+
+/* small utility tweaks for dropdown */
+.app-header .rounded { border-radius: 8px; }
+
+/* Panels and sidebar theming */
+.panel-bg { background: rgba(255,255,255,0.02); }
+.panel-border { border-left: 1px solid rgba(255,255,255,0.03); }
+.section-divider { border-bottom: 1px solid rgba(255,255,255,0.03); }
+.item-bg { background: rgba(255,255,255,0.01); }
+.muted { color: var(--muted); }
