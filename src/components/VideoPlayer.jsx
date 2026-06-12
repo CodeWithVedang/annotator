@@ -94,9 +94,9 @@ export default function VideoPlayer({
   const ticks = Array.from({ length: tickCount + 1 }, (_, i) => i);
 
   return (
-    <div className="flex flex-col bg-[#1a1a1a] border border-[#2d2d2d] rounded-sm overflow-hidden select-none">
+    <div className="flex flex-col panel-bg border border-[rgba(255,255,255,0.03)] rounded-sm overflow-hidden select-none">
       {/* Video Box */}
-      <div className="relative aspect-video bg-[#0c0c0c] flex items-center justify-center border-b border-[#2d2d2d]">
+      <div className="relative aspect-video item-bg flex items-center justify-center border-b border-[rgba(255,255,255,0.03)]">
         {videoUrl ? (
           <video
             ref={videoRef}
@@ -117,7 +117,7 @@ export default function VideoPlayer({
         {!isPlaying && videoUrl && (
           <button
             onClick={togglePlay}
-            className="absolute inset-0 m-auto w-14 h-14 bg-[#1e1e1e]/80 border border-zinc-700 flex items-center justify-center rounded-full hover:bg-zinc-800 text-white cursor-pointer"
+            className="absolute inset-0 m-auto w-14 h-14 bg-[rgba(0,0,0,0.5)] border border-[rgba(255,255,255,0.03)] flex items-center justify-center rounded-full hover:opacity-95 text-white cursor-pointer"
           >
             <Play size={24} className="ml-1 fill-white" />
           </button>
@@ -125,11 +125,11 @@ export default function VideoPlayer({
       </div>
 
       {/* Timeline Controls and Info */}
-      <div className="bg-[#1c1c1c] p-2 flex items-center justify-between text-xs text-zinc-400 border-b border-[#2d2d2d]">
+      <div className="panel-bg p-2 flex items-center justify-between text-xs text-[rgba(234,244,255,0.7)] border-b border-[rgba(255,255,255,0.03)]">
         <div className="flex items-center gap-2">
           <button
             onClick={togglePlay}
-            className="p-1 bg-[#252525] border border-[#333] hover:bg-zinc-800 rounded-sm text-zinc-300 cursor-pointer"
+            className="p-1 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.03)] hover:opacity-95 rounded-sm text-[rgba(234,244,255,0.85)] cursor-pointer"
           >
             {isPlaying ? <Pause size={14} className="fill-zinc-300" /> : <Play size={14} className="fill-zinc-300" />}
           </button>
@@ -143,7 +143,7 @@ export default function VideoPlayer({
       </div>
 
       {/* Editor Timeline Track */}
-      <div className="bg-[#141414] p-1.5 select-none">
+      <div className="panel-bg p-1.5 select-none">
         {/* Ruler area with ticks */}
         <div className="relative h-4 mb-1 select-none pointer-events-none">
           <div className="absolute inset-0 flex justify-between px-1">
@@ -164,11 +164,11 @@ export default function VideoPlayer({
         <div
           ref={timelineRef}
           onMouseDown={handleMouseDown}
-          className="relative h-6 bg-[#1f1f1f] border border-[#2d2d2d] rounded-sm cursor-col-resize select-none overflow-hidden"
+          className="relative h-6 bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] rounded-sm cursor-col-resize select-none overflow-hidden"
         >
           {/* Background shading for playback progress */}
           <div
-            className="absolute top-0 bottom-0 left-0 bg-[#2d2d2d]/30"
+            className="absolute top-0 bottom-0 left-0 bg-[rgba(30,144,255,0.18)]"
             style={{ width: `${playheadPercent}%` }}
           />
 

@@ -56,10 +56,10 @@ export default function AnnotationSidebar({
   };
 
   return (
-    <aside className="w-[340px] border-l border-[#2d2d2d] bg-[#1a1a1a] flex flex-col h-full overflow-y-auto select-none text-xs">
+    <aside className="w-[340px] panel-border panel-bg flex flex-col h-full overflow-y-auto select-none text-xs">
 
       {/* COMPLETE BUTTON */}
-      <div className="p-3 border-b border-[#2d2d2d]">
+      <div className="p-3 section-divider">
         <button
           onClick={handleComplete}
           className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold py-2.5 rounded-sm border border-emerald-500 transition-colors cursor-pointer text-[12px] tracking-wide uppercase"
@@ -99,7 +99,7 @@ export default function AnnotationSidebar({
               <div
                 key={kf.id}
                 onClick={() => onKeyframeClick(kf.time)}
-                className="flex items-center justify-between p-1.5 bg-[#222222] border border-[#2d2d2d] hover:bg-[#2b2b2b] hover:border-zinc-700 cursor-pointer rounded-sm"
+                className="flex items-center justify-between p-1.5 item-bg border border-[rgba(255,255,255,0.03)] hover:opacity-95 cursor-pointer rounded-sm"
               >
                 <span className="font-mono text-zinc-300">
                   Keyframe (#{kf.id})
@@ -125,7 +125,7 @@ export default function AnnotationSidebar({
       </div>
 
       {/* SECTION 2: ACTION BUTTONS */}
-      <div className="p-3 border-b border-[#2d2d2d]">
+      <div className="p-3 section-divider">
         <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
           Action Buttons
         </h3>
@@ -148,7 +148,7 @@ export default function AnnotationSidebar({
       </div>
 
       {/* SECTION 3: VIDEO NAVIGATION */}
-      <div className="p-3 border-b border-[#2d2d2d]">
+      <div className="p-3 section-divider">
         <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
           Video Navigation
         </h3>
@@ -185,7 +185,7 @@ export default function AnnotationSidebar({
       </div>
 
       {/* SECTION 4: COMMENT SECTION */}
-      <div className="p-3 border-b border-[#2d2d2d]">
+      <div className="p-3 section-divider">
         <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">
           Comment Section
         </h3>
@@ -194,7 +194,7 @@ export default function AnnotationSidebar({
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Add comments about current frame..."
-            className="w-full bg-[#252525] border border-[#333] text-zinc-300 p-2 rounded-sm h-14 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
+            className="w-full bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] text-zinc-300 p-2 rounded-sm h-14 resize-none placeholder-zinc-600 focus:border-zinc-500 text-[11px] font-sans"
           />
           <button
             type="submit"
@@ -209,7 +209,7 @@ export default function AnnotationSidebar({
         {commentsLog.length > 0 && (
           <div className="mt-2 space-y-1 max-h-[80px] overflow-y-auto pr-1">
             {commentsLog.map((c, i) => (
-              <div key={i} className="text-[10px] text-zinc-400 bg-[#1e1e1e] p-1 border border-[#252525] rounded-sm">
+              <div key={i} className="text-[10px] text-zinc-400 bg-[rgba(255,255,255,0.01)] p-1 border border-[rgba(255,255,255,0.02)] rounded-sm">
                 <span className="font-mono text-zinc-550 mr-1">[{formatTime(c.time)}]</span>
                 {c.text}
               </div>
@@ -219,7 +219,7 @@ export default function AnnotationSidebar({
       </div>
 
       {/* SECTION 5: EFFECT ON EGO BEHAVIOUR */}
-      <div className="p-3 border-b border-[#2d2d2d]">
+      <div className="p-3 section-divider">
         <h3 className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-1">
           Effect on Ego Behaviour
         </h3>
@@ -227,7 +227,7 @@ export default function AnnotationSidebar({
           value={egoBehaviour}
           readOnly
           placeholder="No behaviour loaded"
-          className="w-full bg-[#202020] border border-[#2d2d2d] text-zinc-400 p-2 rounded-sm h-16 resize-none placeholder-zinc-650 text-[11px] font-sans cursor-not-allowed select-text focus:outline-none"
+          className="w-full bg-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.03)] text-zinc-400 p-2 rounded-sm h-16 resize-none placeholder-zinc-650 text-[11px] font-sans cursor-not-allowed select-text focus:outline-none"
         />
       </div>
 
